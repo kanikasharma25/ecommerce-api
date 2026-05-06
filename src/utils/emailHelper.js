@@ -14,7 +14,7 @@ const logger = require('./logger');
 const sendEmail = async (to, subject, text) => {
     try {
         await emailService.sendMail(to, subject, text);
-        logger.info(`Email sent to ${to} — Subject: "${subject}"`);
+        logger.info(`Email sent to to ${to} — Subject: "${subject}"`);
     } catch (error) {
         logger.error(`Failed to send email to ${to}: ${error.message}`);
         throw error;
