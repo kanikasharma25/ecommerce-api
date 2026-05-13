@@ -77,6 +77,23 @@ app.get('/health', (req, res) => {
 // API Routes
 // ──────────────────────────────────────────────
 
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./config/swagger');
+
+// Swagger UI with CSP override to allow inline styles and scripts (helmet-friendly)
+app.use(
+    '/api-docs',
+    (req, res, next) => {
+        res.setHeader(
+            'Content-Security-Policy',
+            "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; connect-src 'self';"
+        );
+        next();
+    },
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerSpec)
+);
+
 app.use('/api/v1', routes);
 
 // ──────────────────────────────────────────────
