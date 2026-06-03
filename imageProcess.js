@@ -55,7 +55,10 @@ async function processImage(imgPath, imgName) {
             name: 'blur',
             operation: async () => {
                 const cloned = image.clone();
-                cloned.blur(5)
+                const w = Math.round(image.bitmap.width / 8);
+                cloned.resize({ w });
+                cloned.blur(1);
+                cloned.resize({ w: image.bitmap.width, h: image.bitmap.height });
                 await cloned.write(path.join(outputSubDirPath, 'blur.jpg'))
             }
         },
@@ -76,12 +79,20 @@ async function main() {
     const imageFiles = files.filter(file =>
         /\.(jpg|jpeg|png|webp)$/i.test(file)
     );
-
+    const startTime = Date.now()
     for (let i = 0; i < imageFiles.length; i++) {
         const file = imageFiles[i]
         const filePath = path.join(__dirname, 'input-images', file)
         await processImage(filePath, file)
     }
+
+    const totalTime = Date.now() - startTime
+    console.log("=".repeat(30))
+    console.log('Normal processing:')
+    console.log("=".repeat(30))
+    console.log(`Total time: ${totalTime}ms (${(totalTime / 1000).toFixed(2)}s)`)
+    console.log(`Average time per image: ${(totalTime / imageFiles.length).toFixed(0)}ms `)
+    console.log('='.repeat(30))
 
 }
 
