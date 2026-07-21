@@ -1,20 +1,21 @@
 console.log("create logic")
 
-function longestSubstring(str) {
+function isIsomorphic (s, t) {
+    if(s.length !== t.length)
+        return false
 
-    let left=0,right=0, maxLen = 0;
-    let set = new Set()
-    while(right<str.length){
-        if(set.has(str[right])){
-            set.delete(str[right])
-            left++
-        }else{
-            set.add(str[right])
-            maxLen = Math.max(maxLen, right-left+1)
-            right++
+    let m = new Map()
+    for(let i in s) {
+        if(!m.get(s[i])) {
+            m.set(s[i], t[i])
+        }else {
+            if(m.get(s[i]) !== t[i] ){
+                return false
+            }
         }
     }
-      console.log(maxLen)  
+    return true
 }
 
-longestSubstring("pwwkew");
+let res = isIsomorphic ("paperr", "titlef")
+console.log(res, "=-=-=- res =-=-=-")
